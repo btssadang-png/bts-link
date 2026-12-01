@@ -6,71 +6,94 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>입실계약서 작성</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
-<header><span id="bizName">입실계약서</span></header>
+<header>
+  <span id="bizName">입실계약서</span>
+  <span class="langs" id="langs"></span>
+</header>
 
 <main>
-  <section id="vLoading" class="center"><div class="spinner"></div><p>계약서를 불러오는 중입니다…</p></section>
+  <section id="vLoading" class="center"><div class="spinner"></div><p data-i18n="loading">계약서를 불러오는 중입니다…</p></section>
 
   <section id="vError" class="center" hidden><p class="big">⚠️</p><p id="errMsg"></p></section>
 
   <section id="vDone" hidden>
     <div class="card center">
       <p class="big">✅</p>
-      <h2>제출이 완료되었습니다</h2>
-      <a id="pdfLink" class="btn" hidden>제출한 계약서(PDF) 저장</a>
+      <h2 data-i18n="done">제출이 완료되었습니다</h2>
+      <a id="pdfLink" class="btn" data-i18n="pdf" hidden>제출한 계약서(PDF) 저장</a>
     </div>
   </section>
 
-  <section id="vKakao" class="center" hidden><p class="big">🌐</p><p>외부 브라우저에서 계약서를 엽니다.<br>열리지 않으면 우측 상단 ⋮ 메뉴 → <b>다른 브라우저로 열기</b>를 눌러 주세요.</p></section>
+  <section id="vKakao" class="center" hidden><p class="big">🌐</p><p>외부 브라우저에서 계약서를 엽니다.<br>열리지 않으면 우측 상단 ⋮ 메뉴 → <b>다른 브라우저로 열기</b>를 눌러 주세요.<br><span class="small muted">Opening in an external browser…</span></p></section>
 
   <section id="vForm" hidden>
+    <div class="notice" id="disclaimer" hidden></div>
+
     <div class="card summary" id="summary"></div>
 
     <div class="card">
-      <h3>1. 계약서 내용 확인</h3>
+      <h3 data-i18n="sec1">1. 계약서 내용 확인</h3>
+      <button class="btn sub slim" id="docToggle" hidden></button>
       <div id="docView" class="doc"></div>
     </div>
 
     <div class="card">
-      <h3>2. 입실자 정보</h3>
-      <label>성명 *</label><input id="name" autocomplete="name">
-      <label>생년월일 *</label><input id="birth" type="date">
-      <label>휴대폰 번호 *</label><input id="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" autocomplete="tel">
-      <label>비상연락처 *</label>
-      <div class="row2"><input id="emName" placeholder="이름"><input id="emRel" placeholder="관계 (예: 부모)"></div>
+      <h3 data-i18n="sec2">2. 입실자 정보</h3>
+      <label data-i18n="name">성명 *</label><input id="name" autocomplete="name">
+      <label data-i18n="birth">생년월일 *</label><input id="birth" type="date">
+      <label data-i18n="phone">휴대폰 번호 *</label><input id="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" autocomplete="tel">
+      <label data-i18n="email">이메일</label><input id="email" type="email" autocomplete="email">
+      <label data-i18n="address">주소 *</label><input id="address" data-i18n-ph="addressPh" autocomplete="street-address">
+      <label data-i18n="job">직업/소속 *</label><input id="job" data-i18n-ph="jobPh">
+      <label data-i18n="visit">방문경로 * (여러 개 선택 가능)</label>
+      <div class="visits" id="visits"></div>
+      <input id="visitEtc" data-i18n-ph="visitEtcPh" class="mt6" hidden>
+      <label data-i18n="emergency">비상연락처 *</label>
+      <div class="row2"><input id="emName" data-i18n-ph="emName"><input id="emRel" data-i18n-ph="emRel"></div>
       <input id="emPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" class="mt6">
-      <label>이메일 <span class="small muted">(선택)</span></label><input id="email" type="email" autocomplete="email">
-      <p class="small muted">※ 주민등록번호는 수집하지 않습니다.</p>
+      <p class="small muted" data-i18n="noRrn">※ 주민등록번호는 수집하지 않습니다.</p>
     </div>
 
     <div class="card">
-      <h3>3. 신분증 사진</h3>
-      <p class="small">신분증 앞면이 선명하게 보이도록 촬영해 주세요.</p>
+      <h3 data-i18n="sec3">3. 보증금 환급계좌</h3>
+      <p class="small muted" data-i18n="refundNote">퇴실 후 보증금을 돌려받을 계좌입니다.</p>
+      <label data-i18n="bank">은행명 *</label><input id="bank" data-i18n-ph="bankPh">
+      <label data-i18n="account">계좌번호 *</label><input id="account" inputmode="numeric" placeholder="000-000-000000">
+      <label data-i18n="holder">예금주 *</label><input id="holder">
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="sec4">4. 신분증 사진</h3>
+      <div class="idguide">
+        <b id="idTitle"></b>
+        <ul id="idLines"></ul>
+        <div class="idgrid" id="idGrid"></div>
+      </div>
       <input id="idFile" type="file" accept="image/*" hidden>
-      <button class="btn sub" onclick="document.getElementById('idFile').click()">신분증 촬영 / 사진 선택</button>
-      <img id="idPreview" class="preview" hidden alt="신분증 미리보기">
+      <button class="btn sub" data-i18n="idBtn" onclick="document.getElementById('idFile').click()">신분증 촬영 / 사진 선택</button>
+      <img id="idPreview" class="preview" hidden alt="ID">
     </div>
 
     <div class="card">
-      <h3>4. 확인 및 동의</h3>
-      <label class="chk all"><input type="checkbox" id="chkAll"> <b>아래 항목에 모두 동의합니다</b></label>
+      <h3 data-i18n="sec5">5. 확인 및 동의</h3>
+      <label class="chk all"><input type="checkbox" id="chkAll"> <b data-i18n="chkAll">아래 항목에 모두 동의합니다</b></label>
       <div id="consents"></div>
     </div>
 
     <div class="card">
-      <h3>5. 서명</h3>
-      <p class="small muted">아래 칸에 정자로 서명해 주세요.</p>
+      <h3 data-i18n="sec6">6. 서명</h3>
+      <p class="small muted" data-i18n="sigNote">아래 칸에 정자로 서명해 주세요.</p>
       <div class="sigwrap"><canvas id="sig"></canvas></div>
-      <button class="btn sub" id="sigClear">서명 지우기</button>
+      <button class="btn sub" id="sigClear" data-i18n="sigClear">서명 지우기</button>
     </div>
 
     <div class="card">
       <ul id="errs" class="errs" hidden></ul>
-      <button class="btn" id="submitBtn">계약서 제출</button>
-      <p class="small muted center">제출 후에는 수정할 수 없습니다.</p>
+      <button class="btn" id="submitBtn" data-i18n="submit">계약서 제출</button>
+      <p class="small muted center" data-i18n="submitNote">제출 후에는 수정할 수 없습니다.</p>
     </div>
   </section>
 </main>
@@ -78,8 +101,9 @@
 
 <div id="overlay" hidden><div class="spinner"></div><p id="overlayMsg">제출 중입니다… 창을 닫지 마세요.</p></div>
 
-<script src="config.js"></script>
-<script src="sign.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=8"></script>
+<script src="i18n.js?v=8"></script>
+<script src="sign.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
