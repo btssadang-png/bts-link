@@ -48,3 +48,24 @@ input[type=text], input:not([type]), input[type=date], input[type=email] { width
 .row2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .mt6 { margin-top:8px; }
 input[type=tel] { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:8px; font-size:16px; background:#fff; color:#111; }
+
+/* v8 추가 */
+header { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.langs { display:flex; gap:4px; }
+.langs button { border:1px solid rgba(255,255,255,.5); background:transparent; color:#fff; border-radius:6px; padding:3px 7px; font-size:12px; font-weight:700; cursor:pointer; }
+.langs button.on { background:#fff; color:var(--c); }
+.notice { background:#fff8e6; border:1px solid #f1d58a; color:#6b4e00; border-radius:10px; padding:10px 12px; font-size:12.5px; margin-bottom:12px; line-height:1.5; }
+.btn.slim { padding:8px; font-size:14px; margin:0 0 8px; }
+.visits { display:flex; flex-wrap:wrap; gap:6px; }
+.pill { display:inline-flex; align-items:center; gap:4px; margin:0; padding:7px 11px; border:1px solid var(--line); border-radius:20px; font-size:14px; color:#111; cursor:pointer; background:#fff; }
+.pill input { width:16px; height:16px; margin:0; }
+.pill:has(input:checked) { border-color:var(--c); background:#eef3f9; }
+.idguide { background:#f7f9fc; border-radius:10px; padding:10px 12px; font-size:13.5px; }
+.idguide ul { margin:6px 0 8px; padding-left:18px; } .idguide li { margin:3px 0; }
+.idgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.idgrid figure { margin:0; background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px; }
+.idgrid svg { width:100%; height:auto; display:block; }
+.idgrid figcaption { font-size:11.5px; line-height:1.35; margin-top:4px; }
+.idgrid figcaption b { display:block; font-size:12.5px; } .idgrid figcaption span { color:var(--muted); }
+.chk span { flex:1; }
+input[inputmode=numeric] { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:8px; font-size:16px; background:#fff; color:#111; }
