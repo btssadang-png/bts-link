@@ -59,6 +59,7 @@
     });
     $('disclaimer').textContent = t.disclaimer;
     $('disclaimer').hidden = l === 'KR';
+    if (state.res) $('bizName').textContent = l === 'KR' ? state.res.business : I.BIZ_EN;
     renderLangs();
     renderIdGuide();
     renderVisits();
@@ -70,10 +71,12 @@
   }
 
   /* ---------------- 계약 요약·본문 ---------------- */
+  function roomType(c) { return state.lang === 'KR' ? c.roomType : (I.ROOM_EN[c.roomType] || c.roomType); }
+
   function vals(c) {
     var t = T();
     return {
-      room: c.room, type: c.roomType || '-', fee: c.fee, deposit: c.deposit, payDay: c.payDay,
+      room: c.room, type: roomType(c) || '-', fee: c.fee, deposit: c.deposit, payDay: c.payDay,
       start: c.start, end: c.end || t.tbd, special: c.special || '-',
     };
   }
@@ -81,7 +84,7 @@
   function summaryHtml(c) {
     var t = T(), v = vals(c);
     return '<div class="sumgrid">'
-      + '<div><span>' + esc(t.sumRoom) + '</span><b>' + esc(f(t.room, { r: c.room })) + (c.roomType ? ' (' + esc(c.roomType) + ')' : '') + '</b></div>'
+      + '<div><span>' + esc(t.sumRoom) + '</span><b>' + esc(f(t.room, { r: c.room })) + (c.roomType ? ' (' + esc(roomType(c)) + ')' : '') + '</b></div>'
       + '<div><span>' + esc(t.sumFee) + '</span><b>' + esc(f(t.won, { n: c.fee })) + '</b></div>'
       + '<div><span>' + esc(t.sumDeposit) + '</span><b>' + esc(f(t.won, { n: c.deposit })) + '</b></div>'
       + '<div><span>' + esc(t.sumPayDay) + '</span><b>' + esc(f(t.payDay, { d: c.payDay })) + '</b></div>'
@@ -89,15 +92,26 @@
       + '</div>';
   }
 
+  /* 강조 문구 (적색 볼드) */
+  var HL = new RegExp([
+    '강제퇴실', '즉시 퇴실', '퇴실 조치', '환불 불가', '환불하지 않는다', '보증금 미환급', '사유를 불문하고 변상', '변상 및 원상복구',
+    '수리비용 배상', '실비 변상', '이의를 제기하지 않을 것', '1일당 3만원', '절대 금지',
+    'forced move-out', 'required to move out', 'non-refundable', 'will not be refunded', 'strictly prohibited',
+    'regardless of the reason', 'not to raise objections', 'KRW 30,000 per day',
+    '強制退去', '即時退去', '返金不可', '返金しない', '厳禁', '理由を問わず', '異議を申し立てない', '1日あたり3万ウォン',
+    '强制退房', '立即退房', '不予退还', '严禁', '无论原因如何', '不提出异议', '每天3万韩元'
+  ].join('|'), 'g');
+  function hl(s) { return esc(s).replace(HL, '<strong class="hl">$&</strong>'); }
+
   function blockHtml(b) {
     if (b.t === 'title') return '<h2 class="dtitle">' + esc(b.text) + '</h2>';
     if (b.t === 'h') return '<h4>' + esc(b.text) + '</h4>';
     if (b.t === 'h3') return '<h5>' + esc(b.text) + '</h5>';
-    if (b.t === 'li') return '<p class="li">• ' + esc(b.text) + '</p>';
+    if (b.t === 'li') return '<p class="li">• ' + hl(b.text) + '</p>';
     if (b.t === 'table') return '<table>' + b.rows.map(function (r) {
-      return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
+      return '<tr>' + r.map(function (c) { return '<td>' + hl(c) + '</td>'; }).join('') + '</tr>';
     }).join('') + '</table>';
-    return '<p>' + esc(b.text) + '</p>';
+    return '<p>' + hl(b.text) + '</p>';
   }
 
   function renderDoc() {
@@ -175,10 +189,7 @@
     var t = T();
     $('idTitle').textContent = t.idTitle;
     $('idLines').innerHTML = t.idLines.map(function (l) { return '<li>' + l + '</li>'; }).join('');
-    $('idGrid').innerHTML = ['rrc', 'dl', 'pp', 'arc'].map(function (k) {
-      var x = t.idTypes[k];
-      return '<figure>' + idSvg(k) + '<figcaption><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></figcaption></figure>';
-    }).join('');
+    $('idGrid').innerHTML = '<figure>' + idSvg('rrc') + '<figcaption><span>' + esc(t.idEx) + '</span></figcaption></figure>';
   }
 
   /* ---------------- 제출 ---------------- */
@@ -236,7 +247,6 @@
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) errs.push(e.email);
     if (d.address.length < 5) errs.push(e.address);
     if (!d.job) errs.push(e.job);
-    if (!visit.length) errs.push(e.visit);
     if (!d.emergencyName || !d.emergencyRel || !/^0\d{8,10}$/.test(d.emergencyPhone)) errs.push(e.emergency);
     if (!d.bank || d.account.replace(/[^0-9]/g, '').length < 6 || d.holder.length < 2) errs.push(e.refund);
     if (!state.idPhoto) errs.push(e.id);
