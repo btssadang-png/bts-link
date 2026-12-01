@@ -8,11 +8,14 @@
     return;
   }
   var API = (window.APP_CONFIG || {}).API_URL;
+  var I = window.I18N;
   var token = new URLSearchParams(location.search).get('t') || '';
   var $ = function (id) { return document.getElementById(id); };
-  var state = { idPhoto: null, consents: {}, minAge: 19 };
+  var state = { idPhoto: null, minAge: 19, lang: 'KR', res: null, showKo: false };
   var pad;
 
+  function T() { return I.UI[state.lang]; }
+  function f(s, m) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return m[k] == null ? '' : m[k]; }); }
   function show(view) {
     ['vLoading', 'vError', 'vDone', 'vForm', 'vKakao'].forEach(function (v) { $(v).hidden = v !== view; });
     window.scrollTo(0, 0);
@@ -32,42 +35,153 @@
       .then(function (j) { if (!j.ok) throw new Error(j.error || '처리 중 오류'); return j; });
   }
 
+  /* ---------------- 언어 ---------------- */
+  function renderLangs() {
+    $('langs').innerHTML = I.LANGS.map(function (l) {
+      return '<button class="' + (l === state.lang ? 'on' : '') + '" data-l="' + l + '">' + l + '</button>';
+    }).join('');
+    Array.prototype.forEach.call($('langs').querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () { setLang(b.dataset.l); });
+    });
+  }
+
+  function setLang(l) {
+    if (I.LANGS.indexOf(l) < 0) l = 'KR';
+    state.lang = l;
+    try { localStorage.setItem('bts_lang', l); } catch (e) { /* 무시 */ }
+    document.documentElement.lang = { KR: 'ko', EN: 'en', JP: 'ja', CH: 'zh' }[l];
+    var t = T();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var v = t[el.dataset.i18n]; if (v) el.textContent = v;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-ph]'), function (el) {
+      el.placeholder = t[el.dataset.i18nPh] || '';
+    });
+    $('disclaimer').textContent = t.disclaimer;
+    $('disclaimer').hidden = l === 'KR';
+    renderLangs();
+    renderIdGuide();
+    renderVisits();
+    if (state.res && !state.res.submitted) {
+      $('summary').innerHTML = summaryHtml(state.res.contract);
+      renderDoc();
+      renderConsents();
+    }
+  }
+
+  /* ---------------- 계약 요약·본문 ---------------- */
+  function vals(c) {
+    var t = T();
+    return {
+      room: c.room, type: c.roomType || '-', fee: c.fee, deposit: c.deposit, payDay: c.payDay,
+      start: c.start, end: c.end || t.tbd, special: c.special || '-',
+    };
+  }
+
   function summaryHtml(c) {
+    var t = T(), v = vals(c);
     return '<div class="sumgrid">'
-      + '<div><span>호실</span><b>' + esc(c.room) + '호</b></div>'
-      + '<div><span>월 이용료</span><b>' + esc(c.fee) + '원</b></div>'
-      + '<div><span>예치금</span><b>' + esc(c.deposit) + '원</b></div>'
-      + '<div><span>납부일</span><b>매월 ' + esc(c.payDay) + '일</b></div>'
-      + '<div class="wide"><span>계약기간</span><b>' + esc(c.start) + ' ~ ' + esc(c.end) + '</b></div>'
+      + '<div><span>' + esc(t.sumRoom) + '</span><b>' + esc(f(t.room, { r: c.room })) + (c.roomType ? ' (' + esc(c.roomType) + ')' : '') + '</b></div>'
+      + '<div><span>' + esc(t.sumFee) + '</span><b>' + esc(f(t.won, { n: c.fee })) + '</b></div>'
+      + '<div><span>' + esc(t.sumDeposit) + '</span><b>' + esc(f(t.won, { n: c.deposit })) + '</b></div>'
+      + '<div><span>' + esc(t.sumPayDay) + '</span><b>' + esc(f(t.payDay, { d: c.payDay })) + '</b></div>'
+      + '<div class="wide"><span>' + esc(t.sumPeriod) + '</span><b>' + esc(v.start) + ' ~ ' + esc(v.end) + '</b></div>'
       + '</div>';
   }
 
-  function renderDoc(blocks) {
-    $('docView').innerHTML = blocks.map(function (b) {
-      if (b.t === 'title') return '<h2 class="dtitle">' + esc(b.text) + '</h2>';
-      if (b.t === 'h') return '<h4>' + esc(b.text) + '</h4>';
-      if (b.t === 'h3') return '<h5>' + esc(b.text) + '</h5>';
-      if (b.t === 'li') return '<p class="li">• ' + esc(b.text) + '</p>';
-      if (b.t === 'table') return '<table>' + b.rows.map(function (r) {
-        return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
-      }).join('') + '</table>';
-      return '<p>' + esc(b.text) + '</p>';
-    }).join('');
+  function blockHtml(b) {
+    if (b.t === 'title') return '<h2 class="dtitle">' + esc(b.text) + '</h2>';
+    if (b.t === 'h') return '<h4>' + esc(b.text) + '</h4>';
+    if (b.t === 'h3') return '<h5>' + esc(b.text) + '</h5>';
+    if (b.t === 'li') return '<p class="li">• ' + esc(b.text) + '</p>';
+    if (b.t === 'table') return '<table>' + b.rows.map(function (r) {
+      return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</table>';
+    return '<p>' + esc(b.text) + '</p>';
   }
 
-  function renderConsents(map) {
+  function renderDoc() {
+    var res = state.res;
+    var tr = state.lang !== 'KR' && I.DOC[state.lang] && res.contract.tpl === 'v2';
+    var useKo = !tr || state.showKo;
+    var blocks = useKo ? (res.blocks || []) : I.DOC[state.lang].map(function (x) {
+      return { t: x[0], text: f(x[1], vals(res.contract)) };
+    });
+    $('docView').innerHTML = blocks.map(blockHtml).join('');
+    $('docToggle').hidden = !tr;
+    $('docToggle').textContent = state.showKo ? T().viewTr : T().viewKo;
+  }
+
+  function renderConsents() {
+    var map = state.res.consents || {};
+    var tr = I.CONSENTS[state.lang] || {};
+    var prev = {};
+    Array.prototype.forEach.call($('consents').querySelectorAll('input'), function (b) { prev[b.dataset.k] = b.checked; });
     $('consents').innerHTML = Object.keys(map).map(function (k) {
-      return '<label class="chk"><input type="checkbox" data-k="' + esc(k) + '"> ' + esc(map[k]) + ' <em>(필수)</em></label>';
+      return '<label class="chk"><input type="checkbox" data-k="' + esc(k) + '"' + (prev[k] ? ' checked' : '') + '> <span>'
+        + esc(tr[k] || map[k]) + ' <em>' + esc(T().required) + '</em></span></label>';
     }).join('');
     var boxes = Array.prototype.slice.call($('consents').querySelectorAll('input'));
-    boxes.forEach(function (b) {
-      b.addEventListener('change', function () { $('chkAll').checked = boxes.every(function (x) { return x.checked; }); });
-    });
-    $('chkAll').addEventListener('change', function () {
-      boxes.forEach(function (b) { b.checked = $('chkAll').checked; });
-    });
+    var sync = function () { $('chkAll').checked = boxes.length > 0 && boxes.every(function (x) { return x.checked; }); };
+    boxes.forEach(function (b) { b.addEventListener('change', sync); });
+    sync();
   }
 
+  /* ---------------- 방문경로 ---------------- */
+  function renderVisits() {
+    var checked = {};
+    Array.prototype.forEach.call($('visits').querySelectorAll('input'), function (b) { checked[b.value] = b.checked; });
+    var lab = T().visitLabels || {};
+    $('visits').innerHTML = I.VISIT.map(function (v) {
+      return '<label class="pill"><input type="checkbox" value="' + esc(v) + '"' + (checked[v] ? ' checked' : '') + '><span>' + esc(lab[v] || v) + '</span></label>';
+    }).join('');
+    Array.prototype.forEach.call($('visits').querySelectorAll('input'), function (b) {
+      b.addEventListener('change', syncEtc);
+    });
+    syncEtc();
+  }
+  function syncEtc() {
+    var etc = $('visits').querySelector('input[value="기타"]');
+    $('visitEtc').hidden = !(etc && etc.checked);
+  }
+
+  /* ---------------- 신분증 안내 + 예시 그림 ---------------- */
+  function idSvg(kind) {
+    var red = '#d92d20';
+    var mask = function (x, y, w) { return '<rect x="' + x + '" y="' + (y - 7) + '" width="' + w + '" height="10" rx="2" fill="#111"/>'; };
+    var line = function (x, y, w, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="5" rx="2" fill="' + (c || '#c9d1db') + '"/>'; };
+    var photo = function (x, y) { return '<rect x="' + x + '" y="' + y + '" width="34" height="42" rx="3" fill="#e3e8ef"/><circle cx="' + (x + 17) + '" cy="' + (y + 15) + '" r="8" fill="#b8c2cf"/><rect x="' + (x + 6) + '" y="' + (y + 26) + '" width="22" height="12" rx="6" fill="#b8c2cf"/>'; };
+    var num = function (x, y) {
+      return '<text x="' + x + '" y="' + y + '" font-size="9" font-family="monospace" fill="#333">000000-</text>' + mask(x + 40, y, 36)
+        + '<path d="M' + (x + 58) + ' ' + (y + 6) + ' l0 8" stroke="' + red + '" stroke-width="1.5"/>';
+    };
+    var body;
+    if (kind === 'pp') {
+      body = '<rect x="2" y="2" width="156" height="96" rx="6" fill="#f3f0e8" stroke="#a99f86"/>'
+        + photo(10, 14) + line(52, 16, 60) + line(52, 26, 80) + line(52, 36, 50) + num(52, 54)
+        + '<rect x="8" y="72" width="144" height="18" fill="#e9e4d6"/>'
+        + '<text x="12" y="84" font-size="7" font-family="monospace" fill="#8a826e">P&lt;KOR&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text>';
+    } else {
+      var bg = { rrc: '#eef4fb', dl: '#eef7f0', arc: '#f4eff9' }[kind];
+      body = '<rect x="2" y="2" width="156" height="96" rx="8" fill="' + bg + '" stroke="#9aa8b8"/>'
+        + line(10, 10, 70, '#9aa8b8') + line(10, 26, 50) + num(10, 46) + line(10, 58, 80) + line(10, 68, 60)
+        + photo(114, 18);
+      if (kind === 'dl') body += line(10, 80, 54, '#7aa58a');
+    }
+    return '<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" role="img">' + body + '</svg>';
+  }
+
+  function renderIdGuide() {
+    var t = T();
+    $('idTitle').textContent = t.idTitle;
+    $('idLines').innerHTML = t.idLines.map(function (l) { return '<li>' + l + '</li>'; }).join('');
+    $('idGrid').innerHTML = ['rrc', 'dl', 'pp', 'arc'].map(function (k) {
+      var x = t.idTypes[k];
+      return '<figure>' + idSvg(k) + '<figcaption><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></figcaption></figure>';
+    }).join('');
+  }
+
+  /* ---------------- 제출 ---------------- */
   function showDone(res) {
     if (res && res.pdfB64) {
       var bin = atob(res.pdfB64), arr = new Uint8Array(bin.length);
@@ -94,31 +208,45 @@
   }
 
   function collect() {
-    var errs = [];
+    var e = T().e, errs = [];
+    var visit = [];
+    Array.prototype.forEach.call($('visits').querySelectorAll('input'), function (b) { if (b.checked) visit.push(b.value); });
     var d = {
       name: $('name').value.trim(),
       birth: $('birth').value,
       phone: $('phone').value.replace(/[^0-9]/g, ''),
+      email: $('email').value.trim(),
+      address: $('address').value.trim(),
+      job: $('job').value.trim(),
+      visit: visit,
+      visitEtc: visit.indexOf('기타') >= 0 ? $('visitEtc').value.trim() : '',
       emergencyName: $('emName').value.trim(),
       emergencyRel: $('emRel').value.trim(),
       emergencyPhone: $('emPhone').value.replace(/[^0-9]/g, ''),
-      email: $('email').value.trim(),
+      bank: $('bank').value.trim(),
+      account: $('account').value.trim(),
+      holder: $('holder').value.trim(),
+      lang: state.lang,
       consents: {},
     };
-    if (d.name.length < 2) errs.push('성명을 입력해 주세요.');
-    if (!d.birth) errs.push('생년월일을 입력해 주세요.');
-    else if (age(d.birth) < state.minAge) errs.push('만 ' + state.minAge + '세 미만은 온라인 계약이 불가합니다. 운영자에게 문의해 주세요.');
-    if (!/^01\d{8,9}$/.test(d.phone)) errs.push('휴대폰 번호를 정확히 입력해 주세요.');
-    if (!d.emergencyName || !d.emergencyRel || !/^0\d{8,10}$/.test(d.emergencyPhone)) errs.push('비상연락처(이름·관계·연락처)를 입력해 주세요.');
-    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) errs.push('이메일 형식을 확인해 주세요.');
-    if (!state.idPhoto) errs.push('신분증 사진을 첨부해 주세요.');
+    if (d.name.length < 2) errs.push(e.name);
+    if (!d.birth) errs.push(e.birth);
+    else if (age(d.birth) < state.minAge) errs.push(f(e.minor, { a: state.minAge }));
+    if (!/^01\d{8,9}$/.test(d.phone)) errs.push(e.phone);
+    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) errs.push(e.email);
+    if (d.address.length < 5) errs.push(e.address);
+    if (!d.job) errs.push(e.job);
+    if (!visit.length) errs.push(e.visit);
+    if (!d.emergencyName || !d.emergencyRel || !/^0\d{8,10}$/.test(d.emergencyPhone)) errs.push(e.emergency);
+    if (!d.bank || d.account.replace(/[^0-9]/g, '').length < 6 || d.holder.length < 2) errs.push(e.refund);
+    if (!state.idPhoto) errs.push(e.id);
     var allChecked = true;
-    $('consents').querySelectorAll('input').forEach(function (b) {
+    Array.prototype.forEach.call($('consents').querySelectorAll('input'), function (b) {
       d.consents[b.dataset.k] = b.checked;
       if (!b.checked) allChecked = false;
     });
-    if (!allChecked) errs.push('확인 및 동의 항목에 모두 체크해 주세요.');
-    if (!pad.isValid()) errs.push('서명란에 서명해 주세요.');
+    if (!allChecked) errs.push(e.consent);
+    if (!pad.isValid()) errs.push(e.sign);
     return { d: d, errs: errs };
   }
 
@@ -138,10 +266,10 @@
       return;
     }
     ul.hidden = true;
-    if (!confirm('입력한 내용으로 계약서를 제출할까요?\n제출 후에는 수정할 수 없습니다.')) return;
+    if (!confirm(T().confirm)) return;
     r.d.sign = pad.toPNG();
     r.d.idPhoto = state.idPhoto;
-    $('overlayMsg').textContent = '제출 중입니다… (약 10초) 창을 닫지 마세요.';
+    $('overlayMsg').textContent = T().submitting;
     $('overlay').hidden = false;
     $('submitBtn').disabled = true;
     api({ action: 'submit', data: r.d })
@@ -154,6 +282,10 @@
   }
 
   function init() {
+    var saved = 'KR';
+    try { saved = localStorage.getItem('bts_lang') || 'KR'; } catch (e) { /* 무시 */ }
+    setLang(saved);
+
     if (!API || /배포ID/.test(API)) return fail('설정 오류: config.js 의 API_URL 을 확인해 주세요.');
     if (!/^([A-Za-z0-9]{22}|[a-f0-9]{64})$/.test(token)) return fail('유효하지 않은 링크입니다. 운영자에게 받은 링크를 그대로 열어 주세요.');
 
@@ -161,10 +293,10 @@
     $('sigClear').addEventListener('click', function () { pad.clear(); });
 
     $('idFile').addEventListener('change', function () {
-      var f = this.files && this.files[0];
+      var file = this.files && this.files[0];
       this.value = '';
-      if (!f) return;
-      compressImage(f).then(function (url) {
+      if (!file) return;
+      compressImage(file).then(function (url) {
         state.idPhoto = url;
         $('idPreview').src = url; $('idPreview').hidden = false;
       }).catch(function (e) { alert(e.message); });
@@ -173,15 +305,21 @@
     ['phone', 'emPhone'].forEach(function (id) {
       $(id).addEventListener('input', function () { this.value = fmtPhone(this.value); });
     });
+    $('account').addEventListener('input', function () { this.value = this.value.replace(/[^0-9-]/g, ''); });
+    $('chkAll').addEventListener('change', function () {
+      var on = $('chkAll').checked;
+      Array.prototype.forEach.call($('consents').querySelectorAll('input'), function (b) { b.checked = on; });
+    });
+    $('docToggle').addEventListener('click', function () { state.showKo = !state.showKo; renderDoc(); });
 
     api({ action: 'view' }).then(function (res) {
-      $('bizName').textContent = res.business + ' 입실계약서';
+      state.res = res;
+      $('bizName').textContent = res.business;
       document.title = res.business + ' 입실계약서';
       if (res.submitted) return showDone(null);
       state.minAge = res.minAge || 19;
-      $('summary').innerHTML = summaryHtml(res.contract);
-      renderDoc(res.blocks || []);
-      renderConsents(res.consents || {});
+      if (res.contract.email && !$('email').value) $('email').value = res.contract.email;
+      setLang(state.lang);
       show('vForm');
       pad.resize(); // 화면 표시 후 크기 재계산
     }).catch(function (e) { fail(e.message); });
