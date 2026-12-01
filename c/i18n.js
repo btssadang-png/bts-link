@@ -18,7 +18,7 @@
       bank: '은행명 *', bankPh: '예: 국민은행', account: '계좌번호 *', holder: '예금주 *',
       refundNote: '퇴실 후 보증금을 돌려받을 계좌입니다.',
       sumRoom: '호실', sumFee: '입실료(월)', sumDeposit: '보증금', sumPayDay: '납부일', sumPeriod: '예정 입주기간',
-      payDay: '매월 {d}일', tbd: '미정 (입실 후 협의)', won: '{n}원', room: '{r}호',
+      payDay: '매월 {d}일', tbd: '미정 (입실 후 협의)', won: '{n}원', room: '{r}',
       idTitle: '신분증 사진 첨부 안내', idEx: '예시 — 주민등록번호 뒷자리 7자리를 가린 모습',
       idLines: [
         '주민등록증, 운전면허증, 여권, 외국인등록증 중 1개를 촬영해 주세요.',
@@ -63,7 +63,7 @@
       bank: 'Bank name *', bankPh: 'e.g. KB Kookmin Bank', account: 'Account number *', holder: 'Account holder *',
       refundNote: 'The account where your deposit will be returned after move-out.',
       sumRoom: 'Room', sumFee: 'Room fee (monthly)', sumDeposit: 'Deposit', sumPayDay: 'Payment date', sumPeriod: 'Planned stay',
-      payDay: 'Day {d} of each month', tbd: 'TBD (to be agreed after move-in)', won: 'KRW {n}', room: 'Room {r}',
+      payDay: 'Day {d} of each month', tbd: 'TBD (to be agreed after move-in)', won: 'KRW {n}', room: '{r}',
       idTitle: 'How to attach your ID photo', idEx: 'Example — last 7 digits of the number covered',
       idLines: [
         'Take a photo of one of: Korean resident ID card, driver\'s license, passport, or residence card (ARC).',
@@ -109,7 +109,7 @@
       bank: '銀行名 *', bankPh: '例：国民銀行', account: '口座番号 *', holder: '口座名義 *',
       refundNote: '退去後に保証金を返金する口座です。',
       sumRoom: '部屋', sumFee: '入居料（月額）', sumDeposit: '保証金', sumPayDay: '支払日', sumPeriod: '入居予定期間',
-      payDay: '毎月{d}日', tbd: '未定（入居後に協議）', won: '{n}ウォン', room: '{r}号室',
+      payDay: '毎月{d}日', tbd: '未定（入居後に協議）', won: '{n}ウォン', room: '{r}',
       idTitle: '身分証写真の添付について', idEx: '例：番号の後ろ7桁を隠した状態',
       idLines: [
         '住民登録証、運転免許証、パスポート、外国人登録証のいずれか1点を撮影してください。',
@@ -155,7 +155,7 @@
       bank: '银行名称 *', bankPh: '例：国民银行', account: '账号 *', holder: '户名 *',
       refundNote: '退房后用于退还押金的账户。',
       sumRoom: '房间', sumFee: '房费（每月）', sumDeposit: '押金', sumPayDay: '缴费日', sumPeriod: '预计入住期间',
-      payDay: '每月{d}日', tbd: '未定（入住后协商）', won: '{n}韩元', room: '{r}号房',
+      payDay: '每月{d}日', tbd: '未定（入住后协商）', won: '{n}韩元', room: '{r}',
       idTitle: '身份证件照片上传说明', idEx: '示例：遮住号码后7位',
       idLines: [
         '请拍摄居民身份证、驾驶证、护照、外国人登录证中的任意一种。',
@@ -220,7 +220,7 @@
     EN: [
       ['title', 'BE THE STAY SADANG STATION — Accommodation Agreement'],
       ['h', '■ Contract Details'],
-      ['p', '- Room (type): Room {room} ({type})'],
+      ['p', '- Room (type): {room} ({type})'],
       ['p', '- Room fee (prepaid): KRW {fee} per month / Payment date: day {payDay} of each month'],
       ['p', '- Planned stay: move-in {start} / planned move-out {end}'],
       ['p', '- Deposit: KRW {deposit} (returned at move-out after deducting a KRW 30,000 cleaning fee)'],
@@ -287,7 +287,7 @@
     JP: [
       ['title', 'BE THE STAY SADANG STATION 入居契約書'],
       ['h', '■ 契約内容'],
-      ['p', '- 部屋（タイプ）：{room}号室（{type}）'],
+      ['p', '- 部屋（タイプ）：{room}（{type}）'],
       ['p', '- 入居料（前払い）：月 {fee}ウォン / 支払日：毎月{payDay}日'],
       ['p', '- 入居予定期間：入居予定日 {start} / 退去予定日 {end}'],
       ['p', '- 保証金：{deposit}ウォン（退去時に清掃費30,000ウォンを差し引いて返金）'],
@@ -354,7 +354,7 @@
     CH: [
       ['title', 'BE THE STAY SADANG STATION 入住合同'],
       ['h', '■ 合同内容'],
-      ['p', '- 房间（类型）：{room}号房（{type}）'],
+      ['p', '- 房间（类型）：{room}（{type}）'],
       ['p', '- 房费（预付）：每月 {fee}韩元 / 缴费日：每月{payDay}日'],
       ['p', '- 预计入住期间：预计入住日 {start} / 预计退房日 {end}'],
       ['p', '- 押金：{deposit}韩元（退房时扣除清洁费30,000韩元后退还）'],
