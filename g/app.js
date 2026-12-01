@@ -193,7 +193,7 @@
       ${grp('🍳 ' + t.r_kitchen_t, t.r_kitchen, `<button class="btn small-btn" data-img="${IMG.dryer}">🧺 ${esc(t.img_dryer)}</button>`)}
       ${grp('🪟 ' + t.r_window_t, t.r_window)}
       ${grp('📋 ' + t.r_etc_t, t.r_etc)}
-      <details><summary>⛔ ${esc(t.r_force_t)}</summary><ol>${t.r_force.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>
+      <details open><summary>⛔ ${esc(t.r_force_t)}</summary><ol>${t.r_force.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>
       </section>`;
   }
 
@@ -235,14 +235,14 @@
       <p class="alert hidden" id="coLate">⚠️ ${esc(t.co_late)}</p>
       <h3>${esc(t.co_acc_t)}</h3>`;
     if (acc.has) {
-      h += `<div class="radios"><label><input type="radio" name="acc" value="keep" checked>${esc(t.co_acc_saved)}: <b>${esc(acc.bank)} ${esc(acc.masked)} ${esc(acc.holder)}</b></label>
+      h += `<div class="radios"><label><input type="radio" name="acc" value="keep" checked>${esc(t.co_acc_saved)}: <b>${esc(acc.bank)} ${esc(acc.number)} ${esc(acc.holder)}</b></label>
         <label><input type="radio" name="acc" value="new">${esc(t.co_acc_change)}</label></div>`;
     }
     h += `<div id="accNew" class="${acc.has ? 'hidden' : ''}"><div class="grid3">
         <label>${esc(t.co_bank)}<input id="coBank" value="${esc(co.bank && !acc.has ? co.bank : '')}"></label>
         <label>${esc(t.co_acc)}<input id="coAcc" inputmode="numeric"></label>
         <label>${esc(t.co_holder)}<input id="coHolder" value="${esc(co.holder && !acc.has ? co.holder : '')}"></label></div>
-        ${co.accountMasked ? `<p class="muted small">${esc(co.bank)} ${esc(co.accountMasked)} ${esc(co.holder)}</p>` : ''}</div>`;
+        ${co.account ? `<p class="muted small">${esc(co.bank)} ${esc(co.account)} ${esc(co.holder)}</p>` : ''}</div>`;
     if (r.deposit) h += `<p><b>${esc(t.co_refund)}:</b> ${esc(fmt(t.co_refund_val, { dep: won(r.deposit), fee: won(r.cleaningFee), ref: won(r.refund) }))}</p>`;
     h += `<p class="muted small">${esc(t.co_refund_note)}</p>
       ${co.applyAt ? `<p class="done">✔ ${esc(fmt(t.co_applied, { at: co.applyAt }))}<br>${esc(co.when)}</p>` : ''}

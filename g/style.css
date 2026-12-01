@@ -1,6 +1,7 @@
 *{box-sizing:border-box}
+button,input,textarea,select{font-family:inherit}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#f3f1ec;color:#1f2328;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","PingFang SC",sans-serif;padding-bottom:88px}
+body{margin:0;background:#f3f1ec;color:#1f2328;font:15px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","PingFang SC",sans-serif;padding-bottom:88px}
 .top{background:#1f2a37;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;gap:8px}
 .brand{font-weight:700;font-size:16px;letter-spacing:-.2px}
 .langs{display:flex;gap:4px}
