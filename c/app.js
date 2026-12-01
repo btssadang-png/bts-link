@@ -242,7 +242,6 @@
     };
     if (d.name.length < 2) errs.push(e.name);
     if (!d.birth) errs.push(e.birth);
-    else if (age(d.birth) < state.minAge) errs.push(f(e.minor, { a: state.minAge }));
     if (!/^01\d{8,9}$/.test(d.phone)) errs.push(e.phone);
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) errs.push(e.email);
     if (d.address.length < 5) errs.push(e.address);
