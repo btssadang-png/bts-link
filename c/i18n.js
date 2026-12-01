@@ -12,14 +12,14 @@
       sec4: '4. 신분증 사진', sec5: '5. 확인 및 동의', sec6: '6. 서명',
       name: '성명 *', birth: '생년월일 *', phone: '휴대폰 번호 *', email: '이메일',
       address: '주소 *', addressPh: '현재 거주지 주소', job: '직업/소속 *', jobPh: '예: 회사원, 학생(○○대학교)',
-      visit: '방문경로 * (여러 개 선택 가능)', visitEtcPh: '기타 경로 직접 입력',
+      visit: '방문경로 (선택, 여러 개 가능)', visitEtcPh: '기타 경로 직접 입력',
       emergency: '비상연락처 *', emName: '이름', emRel: '관계 (예: 부모)',
       noRrn: '※ 주민등록번호는 수집하지 않습니다.',
       bank: '은행명 *', bankPh: '예: 국민은행', account: '계좌번호 *', holder: '예금주 *',
       refundNote: '퇴실 후 보증금을 돌려받을 계좌입니다.',
       sumRoom: '호실', sumFee: '입실료(월)', sumDeposit: '보증금', sumPayDay: '납부일', sumPeriod: '예정 입주기간',
       payDay: '매월 {d}일', tbd: '미정 (입실 후 협의)', won: '{n}원', room: '{r}호',
-      idTitle: '신분증 사진 첨부 안내',
+      idTitle: '신분증 사진 첨부 안내', idEx: '예시 — 주민등록번호 뒷자리 7자리를 가린 모습',
       idLines: [
         '주민등록증, 운전면허증, 여권, 외국인등록증 중 1개를 촬영해 주세요.',
         '<b>주민등록번호(외국인등록번호) 뒷자리 7자리는 반드시 손가락이나 종이로 가린 후</b> 촬영해 주세요.',
@@ -57,14 +57,14 @@
       sec4: '4. ID photo', sec5: '5. Confirmation and consent', sec6: '6. Signature',
       name: 'Full name *', birth: 'Date of birth *', phone: 'Mobile number *', email: 'Email',
       address: 'Address *', addressPh: 'Current home address', job: 'Occupation / affiliation *', jobPh: 'e.g. office worker, student (university name)',
-      visit: 'How did you find us? * (multiple choice)', visitEtcPh: 'Please specify',
+      visit: 'How did you find us? (optional, multiple choice)', visitEtcPh: 'Please specify',
       emergency: 'Emergency contact *', emName: 'Name', emRel: 'Relationship (e.g. parent)',
       noRrn: '※ We do not collect resident registration numbers.',
       bank: 'Bank name *', bankPh: 'e.g. KB Kookmin Bank', account: 'Account number *', holder: 'Account holder *',
       refundNote: 'The account where your deposit will be returned after move-out.',
       sumRoom: 'Room', sumFee: 'Room fee (monthly)', sumDeposit: 'Deposit', sumPayDay: 'Payment date', sumPeriod: 'Planned stay',
       payDay: 'Day {d} of each month', tbd: 'TBD (to be agreed after move-in)', won: 'KRW {n}', room: 'Room {r}',
-      idTitle: 'How to attach your ID photo',
+      idTitle: 'How to attach your ID photo', idEx: 'Example — last 7 digits of the number covered',
       idLines: [
         'Take a photo of one of: Korean resident ID card, driver\'s license, passport, or residence card (ARC).',
         '<b>Cover the last 7 digits of the resident (registration) number with your finger or paper</b> before taking the photo.',
@@ -83,7 +83,7 @@
       confirm: 'Submit the agreement with the information entered?\nYou cannot edit after submission.',
       submitting: 'Submitting… (about 10 seconds) Please do not close this window.',
       done: 'Submission complete', pdf: 'Save submitted agreement (PDF)',
-      disclaimer: 'The English, Japanese and Chinese versions are AI translations provided for convenience only. If a translation differs from the Korean original, the Korean original prevails, and only the Korean original is legally binding in any dispute. B The Stay Sadang is not responsible for errors or omissions in the AI translation.',
+      disclaimer: 'The English, Japanese and Chinese versions are AI translations provided for convenience only. If a translation differs from the Korean original, the Korean original prevails, and only the Korean original is legally binding in any dispute. BE THE STAY SADANG STATION is not responsible for errors or omissions in the AI translation.',
       viewKo: 'View Korean original', viewTr: 'View translation',
       e: {
         name: 'Please enter your full name.', birth: 'Please enter your date of birth.',
@@ -103,14 +103,14 @@
       sec4: '4. 身分証の写真', sec5: '5. 確認および同意', sec6: '6. 署名',
       name: '氏名 *', birth: '生年月日 *', phone: '携帯電話番号 *', email: 'メールアドレス',
       address: '住所 *', addressPh: '現住所', job: '職業・所属 *', jobPh: '例：会社員、学生（○○大学）',
-      visit: '当施設を知ったきっかけ *（複数選択可）', visitEtcPh: 'その他（直接入力）',
+      visit: '当施設を知ったきっかけ（任意・複数選択可）', visitEtcPh: 'その他（直接入力）',
       emergency: '緊急連絡先 *', emName: '氏名', emRel: '続柄（例：父母）',
       noRrn: '※ 住民登録番号は収集しません。',
       bank: '銀行名 *', bankPh: '例：国民銀行', account: '口座番号 *', holder: '口座名義 *',
       refundNote: '退去後に保証金を返金する口座です。',
       sumRoom: '部屋', sumFee: '入居料（月額）', sumDeposit: '保証金', sumPayDay: '支払日', sumPeriod: '入居予定期間',
       payDay: '毎月{d}日', tbd: '未定（入居後に協議）', won: '{n}ウォン', room: '{r}号室',
-      idTitle: '身分証写真の添付について',
+      idTitle: '身分証写真の添付について', idEx: '例：番号の後ろ7桁を隠した状態',
       idLines: [
         '住民登録証、運転免許証、パスポート、外国人登録証のいずれか1点を撮影してください。',
         '<b>住民登録番号（外国人登録番号）の後ろ7桁は必ず指や紙で隠してから</b>撮影してください。',
@@ -129,7 +129,7 @@
       confirm: '入力した内容で契約書を提出しますか？\n提出後は修正できません。',
       submitting: '提出中です…（約10秒）画面を閉じないでください。',
       done: '提出が完了しました', pdf: '提出した契約書（PDF）を保存',
-      disclaimer: '英語・日本語・中国語の画面は、利便性のためにAIで翻訳した参考版です。翻訳文と韓国語原文に相違がある場合は韓国語原文が優先し、法的紛争においては韓国語原文のみが効力を有します。ビーザステイ舎堂駅店は、AI翻訳の誤り・欠落について責任を負いません。',
+      disclaimer: '英語・日本語・中国語の画面は、利便性のためにAIで翻訳した参考版です。翻訳文と韓国語原文に相違がある場合は韓国語原文が優先し、法的紛争においては韓国語原文のみが効力を有します。BE THE STAY SADANG STATIONは、AI翻訳の誤り・欠落について責任を負いません。',
       viewKo: '韓国語原文を見る', viewTr: '翻訳を見る',
       e: {
         name: '氏名を入力してください。', birth: '生年月日を入力してください。',
@@ -149,14 +149,14 @@
       sec4: '4. 身份证件照片', sec5: '5. 确认及同意', sec6: '6. 签名',
       name: '姓名 *', birth: '出生日期 *', phone: '手机号码 *', email: '电子邮箱',
       address: '地址 *', addressPh: '现居住地址', job: '职业/单位 *', jobPh: '例：公司职员、学生（○○大学）',
-      visit: '了解渠道 *（可多选）', visitEtcPh: '其他渠道（请填写）',
+      visit: '了解渠道（选填，可多选）', visitEtcPh: '其他渠道（请填写）',
       emergency: '紧急联系人 *', emName: '姓名', emRel: '关系（例：父母）',
       noRrn: '※ 本馆不收集居民登录号码。',
       bank: '银行名称 *', bankPh: '例：国民银行', account: '账号 *', holder: '户名 *',
       refundNote: '退房后用于退还押金的账户。',
       sumRoom: '房间', sumFee: '房费（每月）', sumDeposit: '押金', sumPayDay: '缴费日', sumPeriod: '预计入住期间',
       payDay: '每月{d}日', tbd: '未定（入住后协商）', won: '{n}韩元', room: '{r}号房',
-      idTitle: '身份证件照片上传说明',
+      idTitle: '身份证件照片上传说明', idEx: '示例：遮住号码后7位',
       idLines: [
         '请拍摄居民身份证、驾驶证、护照、外国人登录证中的任意一种。',
         '<b>拍摄前务必用手指或纸张遮住居民登录号码（外国人登录号码）的后7位。</b>',
@@ -175,7 +175,7 @@
       confirm: '确定以填写的内容提交合同吗？\n提交后无法修改。',
       submitting: '正在提交…（约10秒）请勿关闭页面。',
       done: '提交完成', pdf: '保存已提交的合同（PDF）',
-      disclaimer: '英文、日文、中文页面为方便使用而提供的AI翻译参考版本。译文与韩文原文不一致时，以韩文原文为准；发生法律纠纷时，仅韩文原文具有法律效力。B The Stay 舍堂站店对AI翻译的错误或遗漏不承担责任。',
+      disclaimer: '英文、日文、中文页面为方便使用而提供的AI翻译参考版本。译文与韩文原文不一致时，以韩文原文为准；发生法律纠纷时，仅韩文原文具有法律效力。BE THE STAY SADANG STATION对AI翻译的错误或遗漏不承担责任。',
       viewKo: '查看韩文原文', viewTr: '查看译文',
       e: {
         name: '请输入姓名。', birth: '请输入出生日期。',
@@ -194,23 +194,23 @@
   var CONSENTS = {
     EN: {
       fire: 'I have received from the manager the <fire emergency exit location check and related safety briefing>.',
-      contract: 'I have read the agreement above and the house rules below and enter into this accommodation agreement with B The Stay Sadang. I agree not to raise objections to the manager\'s measures or disadvantages such as forced move-out resulting from violations of the agreement or rules.',
-      rules: 'I have read all of the house rules below and will comply with them.',
-      privacy: 'I consent to the collection and use of personal information described below.',
+      contract: 'I have read the agreement and the house rules and enter into this accommodation agreement with BE THE STAY SADANG STATION. I agree not to raise objections to the manager\'s measures or disadvantages such as forced move-out resulting from violations of the agreement or rules.',
+      rules: 'I have read all of the house rules and will comply with them.',
+      privacy: 'I consent to the collection and use of personal information.',
       esign: 'I agree to conclude this agreement by electronic document and electronic signature.'
     },
     JP: {
       fire: '入居者は管理者から〈消防非常口の位置確認および関連教育〉を受けました。',
-      contract: '本人は上記の契約内容および下記の生活規則を理解し、ビーザステイ舎堂駅店と入居契約を締結します。契約および規則違反により管理者の措置や強制退去などの不利益を受けた場合も、異議を申し立てないことに同意します。',
-      rules: '下記の生活規則をすべて理解し、遵守します。',
-      privacy: '下記の個人情報の収集・利用に同意します。',
+      contract: '本人は契約内容および生活規則を理解し、BE THE STAY SADANG STATIONと入居契約を締結します。契約および規則違反により管理者の措置や強制退去などの不利益を受けた場合も、異議を申し立てないことに同意します。',
+      rules: '生活規則をすべて理解し、遵守します。',
+      privacy: '個人情報の収集・利用に同意します。',
       esign: '本契約を電子文書・電子署名の方式で締結することに同意します。'
     },
     CH: {
       fire: '入住者已从管理员处接受〈消防安全出口位置确认及相关教育〉。',
-      contract: '本人已知悉上述合同内容及下列生活规则，并与B The Stay 舍堂站店签订入住合同。如因违反合同或规则而受到管理员的处理或被强制退房等不利后果，同意不提出异议。',
-      rules: '本人已知悉下列全部生活规则，并将遵守。',
-      privacy: '同意下列个人信息的收集与使用。',
+      contract: '本人已知悉合同内容及生活规则，并与BE THE STAY SADANG STATION签订入住合同。如因违反合同或规则而受到管理员的处理或被强制退房等不利后果，同意不提出异议。',
+      rules: '本人已知悉全部生活规则，并将遵守。',
+      privacy: '同意个人信息的收集与使用。',
       esign: '同意以电子文件和电子签名的方式签订本合同。'
     }
   };
@@ -218,13 +218,13 @@
   /* 계약서 번역본 (약관 v2 기준). {room}{type}{fee}{payDay}{start}{end}{deposit}{special} 자동 입력 */
   var DOC = {
     EN: [
-      ['title', 'B The Stay Sadang — Accommodation Agreement'],
+      ['title', 'BE THE STAY SADANG STATION — Accommodation Agreement'],
       ['h', '■ Contract Details'],
       ['p', '- Room (type): Room {room} ({type})'],
       ['p', '- Room fee (prepaid): KRW {fee} per month / Payment date: day {payDay} of each month'],
       ['p', '- Planned stay: move-in {start} / planned move-out {end}'],
       ['p', '- Deposit: KRW {deposit} (returned at move-out after deducting a KRW 30,000 cleaning fee)'],
-      ['p', '- Account for room fee: SH Suhyup Bank 1010-2710-2540, 이주영 (B The Stay Sadang)'],
+      ['p', '- Account for room fee: SH Suhyup Bank 1010-2710-2540, 이주영 (BE THE STAY SADANG STATION)'],
       ['p', '- Deposit refund account: as entered in section 3'],
       ['h', '■ Special Terms'],
       ['p', '1. One person per room. No outside visitors or pets. Do not enter other rooms. No assignment or subletting.'],
@@ -241,7 +241,7 @@
       ['p', '9. You must pay repair costs for damage to or soiling of furniture or facilities, or clogging of drains or toilets (hair, food, etc.).'],
       ['p', '10. Disinfection and inspection at least once a month: the manager visits after prior notice, and you agree that the manager may enter even when you are absent. In emergencies such as water leaks or fire, the manager may enter without prior notice.'],
       ['p', '11. Individual special terms: {special}'],
-      ['title', 'B The Stay Sadang — House Rules'],
+      ['title', 'BE THE STAY SADANG STATION — House Rules'],
       ['h3', '1. Responsibility for your room'],
       ['p', '1) The room is a rented space; you are responsible for maintaining it in its move-in condition.'],
       ['p', '2) Smoking in the room is strictly prohibited. If caught, you will be required to move out immediately and the room fee will not be refunded.'],
@@ -285,13 +285,13 @@
       ['p', '- You have the right to refuse consent. However, the above items are required for the agreement, and the agreement cannot be concluded if you refuse.']
     ],
     JP: [
-      ['title', 'ビーザステイ舎堂駅店 入居契約書'],
+      ['title', 'BE THE STAY SADANG STATION 入居契約書'],
       ['h', '■ 契約内容'],
       ['p', '- 部屋（タイプ）：{room}号室（{type}）'],
       ['p', '- 入居料（前払い）：月 {fee}ウォン / 支払日：毎月{payDay}日'],
       ['p', '- 入居予定期間：入居予定日 {start} / 退去予定日 {end}'],
       ['p', '- 保証金：{deposit}ウォン（退去時に清掃費30,000ウォンを差し引いて返金）'],
-      ['p', '- 入居料の振込口座：SH水協銀行 1010-2710-2540 이주영（ビーザステイ舎堂駅店）'],
+      ['p', '- 入居料の振込口座：SH水協銀行 1010-2710-2540 이주영（BE THE STAY SADANG STATION）'],
       ['p', '- 保証金の返金口座：3番で入力した口座'],
       ['h', '■ 特約事項'],
       ['p', '1. 1人1室の利用が原則 / 外部の人・ペットの同伴禁止 / 他の部屋への立ち入り禁止 / 譲渡および転貸禁止'],
@@ -308,7 +308,7 @@
       ['p', '9. 家具や設備の破損・汚損、排水口やトイレの詰まり（髪の毛、食べ物など）が発生した場合は修理費用を賠償'],
       ['p', '10. 月1回以上の防疫および点検：管理者が事前に通知のうえ訪問し、入居者の不在時も管理者の立ち入りに同意する。漏水・火災などの緊急時は事前通知なしに立ち入り可能'],
       ['p', '11. 個別の特約：{special}'],
-      ['title', 'ビーザステイ舎堂駅店 生活規則'],
+      ['title', 'BE THE STAY SADANG STATION 生活規則'],
       ['h3', '1. 個室の管理責任'],
       ['p', '1) 提供された施設は賃借した空間であり、入居時の状態を本人の責任で維持・管理する。'],
       ['p', '2) 室内での喫煙は厳禁とし、発覚した場合は即時退去とし、入居料は返金しない。'],
@@ -352,13 +352,13 @@
       ['p', '- あなたには個人情報の収集・利用への同意を拒否する権利があります。ただし、上記項目は入居契約に必須の情報であり、同意を拒否した場合は入居契約を締結できません。']
     ],
     CH: [
-      ['title', 'B The Stay 舍堂站店 入住合同'],
+      ['title', 'BE THE STAY SADANG STATION 入住合同'],
       ['h', '■ 合同内容'],
       ['p', '- 房间（类型）：{room}号房（{type}）'],
       ['p', '- 房费（预付）：每月 {fee}韩元 / 缴费日：每月{payDay}日'],
       ['p', '- 预计入住期间：预计入住日 {start} / 预计退房日 {end}'],
       ['p', '- 押金：{deposit}韩元（退房时扣除清洁费30,000韩元后退还）'],
-      ['p', '- 房费汇款账户：SH水协银行 1010-2710-2540 이주영（B The Stay 舍堂站店）'],
+      ['p', '- 房费汇款账户：SH水协银行 1010-2710-2540 이주영（BE THE STAY SADANG STATION）'],
       ['p', '- 押金退还账户：第3项填写的账户'],
       ['h', '■ 特别约定'],
       ['p', '1. 一人一间为原则 / 禁止携带外人、宠物 / 禁止进入其他房间 / 禁止转让及转租'],
@@ -375,7 +375,7 @@
       ['p', '9. 家具或设施破损、污染，下水道或马桶堵塞（头发、食物等）时，须赔偿维修费用'],
       ['p', '10. 每月至少一次防疫及检查：管理员事先通知后到访，入住者同意即使不在时管理员也可进入。发生漏水、火灾等紧急情况时，可不经事先通知进入'],
       ['p', '11. 个别特约：{special}'],
-      ['title', 'B The Stay 舍堂站店 生活规则'],
+      ['title', 'BE THE STAY SADANG STATION 生活规则'],
       ['h3', '1. 个人房间管理责任'],
       ['p', '1) 所提供的设施为租用空间，入住者须自行负责维持和管理入住时的状态。'],
       ['p', '2) 严禁在房间内吸烟，一经发现立即退房，房费不予退还。'],
@@ -420,5 +420,7 @@
     ]
   };
 
-  window.I18N = { UI: UI, CONSENTS: CONSENTS, DOC: DOC, VISIT: VISIT, LANGS: ['KR', 'EN', 'JP', 'CH'] };
+  var ROOM_EN = { '특실': 'Suite', '외창프리미엄': 'Premium (External Window)', '외창': 'Standard (External Window)', '내창프리미엄': 'Premium (Internal Window)', '내창': 'Standard (Internal Window)', '미정': 'TBD' };
+
+  window.I18N = { UI: UI, CONSENTS: CONSENTS, DOC: DOC, VISIT: VISIT, ROOM_EN: ROOM_EN, BIZ_EN: 'BE THE STAY SADANG STATION', LANGS: ['KR', 'EN', 'JP', 'CH'] };
 })();
