@@ -7,11 +7,12 @@
     location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
     return;
   }
+  if (new URLSearchParams(location.search).get('g')) return; // v13: 보호자 동의서 화면은 guard.js
   var API = (window.APP_CONFIG || {}).API_URL;
   var I = window.I18N;
   var token = new URLSearchParams(location.search).get('t') || '';
   var $ = function (id) { return document.getElementById(id); };
-  var state = { idPhoto: null, minAge: 19, lang: 'KR', res: null, showKo: false };
+  var state = { idPhoto: null, minAge: 19, lang: 'KR', res: null, showKo: false, minor: false, showMDoc: false };
   var pad;
 
   function T() { return I.UI[state.lang]; }
@@ -63,6 +64,7 @@
     renderLangs();
     renderIdGuide();
     renderVisits();
+    if (window.GUARD) window.GUARD.applyMinor(l);
     if (state.res && !state.res.submitted) {
       $('summary').innerHTML = summaryHtml(state.res.contract);
       renderDoc();
@@ -134,11 +136,37 @@
     $('consents').innerHTML = Object.keys(map).map(function (k) {
       return '<label class="chk"><input type="checkbox" data-k="' + esc(k) + '"' + (prev[k] ? ' checked' : '') + '> <span>'
         + esc(tr[k] || map[k]) + ' <em>' + esc(T().required) + '</em></span></label>';
-    }).join('');
+    }).join('') + minorConsentsHtml(prev);
+    var mb = $('mDocBtn');
+    if (mb) mb.addEventListener('click', function () { state.showMDoc = !state.showMDoc; renderConsents(); });
     var boxes = Array.prototype.slice.call($('consents').querySelectorAll('input'));
     var sync = function () { $('chkAll').checked = boxes.length > 0 && boxes.every(function (x) { return x.checked; }); };
     boxes.forEach(function (b) { b.addEventListener('change', sync); });
     sync();
+  }
+
+  /* ---------------- v13 미성년 ---------------- */
+  function gT() { return window.GUARD ? (window.GUARD.T[state.lang] || window.GUARD.T.KR) : null; }
+  function minorConsentsHtml(prev) {
+    var gt = gT();
+    if (!state.minor || !gt) return '';
+    var mc = state.res.minorConsents || {};
+    return '<p class="mhead">' + esc(gt.minorHead) + '</p>'
+      + '<button type="button" class="btn sub slim" id="mDocBtn">' + esc(state.showMDoc ? gt.hideDoc : gt.viewDoc) + '</button>'
+      + '<div class="doc" id="mDoc"' + (state.showMDoc ? '' : ' hidden') + '>' + window.GUARD.docHtml(state.lang) + '</div>'
+      + Object.keys(mc).map(function (k) {
+        return '<label class="chk"><input type="checkbox" data-k="' + esc(k) + '"' + (prev[k] ? ' checked' : '') + '> <span>'
+          + esc(gt.minorConsents[k] || mc[k]) + ' <em>' + esc(T().required) + '</em></span></label>';
+      }).join('');
+  }
+  function updateMinor() {
+    var b = $('birth').value;
+    var m = /^\d{4}-\d{2}-\d{2}$/.test(b) && age(b) < state.minAge;
+    if (m === state.minor) return;
+    state.minor = m;
+    $('minorBox').hidden = !m;
+    $('sigMinor').hidden = !m;
+    if (state.res && !state.res.submitted) renderConsents();
   }
 
   /* ---------------- 방문경로 ---------------- */
@@ -194,6 +222,7 @@
 
   /* ---------------- 제출 ---------------- */
   function showDone(res) {
+    if (state.minor && gT()) { $('doneMinor').textContent = gT().doneMinor; $('doneMinor').hidden = false; }
     if (res && res.pdfB64) {
       var bin = atob(res.pdfB64), arr = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
@@ -249,6 +278,14 @@
     if (!d.emergencyName || !d.emergencyRel || !/^0\d{8,10}$/.test(d.emergencyPhone)) errs.push(e.emergency);
     if (!d.bank || d.account.replace(/[^0-9]/g, '').length < 6 || d.holder.length < 2) errs.push(e.refund);
     if (!state.idPhoto) errs.push(e.id);
+    if (state.minor) {
+      var em = gT().em, gEl = document.querySelector('input[name="gender"]:checked');
+      d.gender = gEl ? gEl.value : '';
+      d.guardianName = $('mgName').value.trim();
+      d.guardianPhone = $('mgPhone').value.replace(/[^0-9]/g, '');
+      if (!d.gender) errs.push(em.gender);
+      if (d.guardianName.length < 2 || !/^01\d{8,9}$/.test(d.guardianPhone)) errs.push(em.guardian);
+    }
     var allChecked = true;
     Array.prototype.forEach.call($('consents').querySelectorAll('input'), function (b) {
       d.consents[b.dataset.k] = b.checked;
@@ -311,7 +348,9 @@
       }).catch(function (e) { alert(e.message); });
     });
     $('submitBtn').addEventListener('click', submit);
-    ['phone', 'emPhone'].forEach(function (id) {
+    $('birth').addEventListener('change', updateMinor);
+    $('birth').addEventListener('input', updateMinor);
+    ['phone', 'emPhone', 'mgPhone'].forEach(function (id) {
       $(id).addEventListener('input', function () { this.value = fmtPhone(this.value); });
     });
     $('account').addEventListener('input', function () { this.value = this.value.replace(/[^0-9-]/g, ''); });
@@ -329,6 +368,7 @@
       state.minAge = res.minAge || 19;
       if (res.contract.email && !$('email').value) $('email').value = res.contract.email;
       setLang(state.lang);
+      updateMinor();
       show('vForm');
       pad.resize(); // 화면 표시 후 크기 재계산
     }).catch(function (e) { fail(e.message); });
