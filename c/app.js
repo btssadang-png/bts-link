@@ -118,7 +118,7 @@
 
   function renderDoc() {
     var res = state.res;
-    var tr = state.lang !== 'KR' && I.DOC[state.lang] && res.contract.tpl === 'v2';
+    var tr = state.lang !== 'KR' && I.DOC[state.lang] && /^v[2-9]$/.test(res.contract.tpl); // v2·v3 약관 번역본
     var useKo = !tr || state.showKo;
     var blocks = useKo ? (res.blocks || []) : I.DOC[state.lang].map(function (x) {
       return { t: x[0], text: f(x[1], vals(res.contract)) };
