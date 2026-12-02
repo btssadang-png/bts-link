@@ -224,6 +224,7 @@
     + '.mhead{margin:14px 0 4px;font-weight:700;color:#b42318;font-size:14px}'
     + '.gsum{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gsum div{background:#f7f9fc;border-radius:8px;padding:8px 10px}.gsum .wide{grid-column:span 2}.gsum span{display:block;font-size:12px;color:#6b7280}'
     + '.warnsig{color:#b42318;margin:0 0 6px}'
+    + '#gSig{width:100%;height:180px;display:block;touch-action:none}'
     + 'select{width:100%;padding:11px 12px;border:1px solid #dde1e6;border-radius:8px;font-size:16px;background:#fff;color:#111}';
 
   function lang() { var l = 'KR'; try { l = localStorage.getItem('bts_lang') || 'KR'; } catch (e) { /* 무시 */ } return G[l] ? l : 'KR'; }
