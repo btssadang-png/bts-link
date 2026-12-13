@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>BE THE STAY SADANG</title>
+<!-- 짧은 개인 링크 (입주자 안내·계약·보호자, 2026-12-13): 주소 …/bts-link/p/#t=토큰
+     토큰은 # 뒤에 있어 GitHub 서버로 가지 않음. 입주자 앱 개인 화면을 iframe으로 띄우고 ?t=토큰(+ ?l=언어)만 넘김.
+     운영 전환 때 아래 APP 주소만 바꾸면 이미 보낸 링크도 새 앱으로 열림. 토큰이 없으면 공통 화면(q/)으로. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; display: block; }
+</style>
+</head>
+<body>
+<noscript><div style="font-family:sans-serif;color:#555;text-align:center;padding:48px 20px">자바스크립트를 켜 주세요. / Please enable JavaScript.</div></noscript>
+<script>
+(function () {
+  var APP = 'https://script.google.com/macros/s/AKfycbz3_8m0M6nT8GsZ1SH-9LkqdGXI0OjmspI692EoKEbsH5qBefR7fWoHfGYkyOkXzzVQ6A/exec';
+  var h = location.hash + '&' + location.search.replace(/^\?/, '');
+  var t = (/[#&?]t=([A-Za-z0-9_-]{20,64})/.exec(h) || [])[1] || '';
+  var l = (/[#&?]l=([A-Za-z]{2})/.exec(h) || [])[1] || '';
+  if (!t) { location.replace('../q/' + (l ? '?l=' + l : '')); return; }
+  var f = document.createElement('iframe');
+  f.title = 'BE THE STAY SADANG';
+  f.setAttribute('allow', 'camera; microphone; clipboard-write; fullscreen');
+  f.src = APP + '?t=' + t + (l ? '&l=' + l.toUpperCase() : '');
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
