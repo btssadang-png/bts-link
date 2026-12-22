@@ -11,8 +11,8 @@
 </head>
 <body>
 <script>
-var v = /[?&]v=(pc|m)(&|$)/.exec(location.search);   // 12-21: ?v=pc / ?v=m 만 넘김 (PC·휴대폰 화면 고정)
-location.replace('https://script.google.com/macros/s/AKfycbw_wOR9JS3UytwiX0Jg2dB_PJaqtEUiCkTQUR6rc3kPC8lC7umS_7E6hb9lbWMt0R0SXA/exec' + (v ? '?v=' + v[1] : ''));
+var v = /[?&]v=(pc|m)/i.exec(location.search);   // ?v=pc / ?v=m 만 넘김 (PC·휴대폰 화면 고정). 12-22: 카톡 등에서 뒤에 글자가 붙거나 대문자여도 알아봄
+location.replace('https://script.google.com/macros/s/AKfycbw_wOR9JS3UytwiX0Jg2dB_PJaqtEUiCkTQUR6rc3kPC8lC7umS_7E6hb9lbWMt0R0SXA/exec' + (v ? '?v=' + v[1].toLowerCase() : ''));
 </script>
 <noscript><a href="https://script.google.com/macros/s/AKfycbw_wOR9JS3UytwiX0Jg2dB_PJaqtEUiCkTQUR6rc3kPC8lC7umS_7E6hb9lbWMt0R0SXA/exec">관리 앱 열기</a></noscript>
 </body>
