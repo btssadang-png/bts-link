@@ -6,27 +6,18 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>청소 업무 보고</title>
-<!-- 감싸는 페이지 v1: 구글 앱을 iframe으로 띄워 'Google Apps Script 사용자가 만들었습니다' 문구를 없앱니다.
-     접속 키는 이 파일에 넣지 않습니다. 주소 뒤 ?k=... 를 그대로 앱에 넘깁니다. -->
+<title>실장 업무</title>
+<!-- 옛 청소보고 주소 (2026-12-22 사용 종료) → 새 실장 앱 주소 ../s/ 로 이동. 주소 뒤 ?k=... 는 그대로 넘김 -->
 <style>
-  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; display: block; }
-  #msg { font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; color: #555;
-         text-align: center; padding: 48px 20px; line-height: 1.7; }
+  body { margin: 0; background: #fff; font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+         color: #333; text-align: center; padding: 48px 20px; line-height: 1.7; }
 </style>
 </head>
 <body>
-<noscript><div id="msg">자바스크립트를 켜 주세요.</div></noscript>
+<p>업무 앱 주소가 바뀌었습니다.<br>새 앱으로 이동합니다.</p>
+<noscript><p>자바스크립트를 켜고 관리자에게 받은 새 링크로 접속해 주세요.</p></noscript>
 <script>
-(function () {
-  var APP = 'https://script.google.com/macros/s/AKfycbwQfeeko3du4Ic_3Zu514yzxxzqIe4-RQUBHPjxq_aKbfgIzk8dXM_zoefIW_ReNCAjwA/exec';
-  var f = document.createElement('iframe');
-  f.title = '청소 업무 보고';
-  f.setAttribute('allow', 'camera; microphone; clipboard-write; fullscreen');
-  f.src = APP + (location.search || '');
-  document.body.appendChild(f);
-})();
+location.replace('../s/' + (location.search || ''));
 </script>
 </body>
 </html>
