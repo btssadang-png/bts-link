@@ -6,12 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>비더스테이 운영</title>
-<!-- 짧은 관리 앱 주소 (2026-12-13): …/bts-link/a/ → v2 관리 앱으로 바로 넘김.
-     관리 앱은 구글 로그인이 필요해 iframe으로 띄울 수 없음(로그인 화면이 막힘) → 이동만. 운영 전환 때 ADMIN 주소만 바꿈 -->
 </head>
 <body>
 <script>
-var v = /[?&]v=(pc|m)/i.exec(location.search);   // ?v=pc / ?v=m 만 넘김 (PC·휴대폰 화면 고정). 12-22: 카톡 등에서 뒤에 글자가 붙거나 대문자여도 알아봄
+var v = /[?&]v=(pc|m)/i.exec(location.search);
 location.replace('https://script.google.com/macros/s/AKfycbw_wOR9JS3UytwiX0Jg2dB_PJaqtEUiCkTQUR6rc3kPC8lC7umS_7E6hb9lbWMt0R0SXA/exec' + (v ? '?v=' + v[1].toLowerCase() : ''));
 </script>
 <noscript><a href="https://script.google.com/macros/s/AKfycbw_wOR9JS3UytwiX0Jg2dB_PJaqtEUiCkTQUR6rc3kPC8lC7umS_7E6hb9lbWMt0R0SXA/exec">관리 앱 열기</a></noscript>

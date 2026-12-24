@@ -20,7 +20,7 @@
   function api(body) {
     body.t = token;
     body.ua = navigator.userAgent;
-    return fetch(API, { method: 'POST', body: JSON.stringify(body) }) // text/plain → CORS 사전요청 없음
+    return fetch(API, { method: 'POST', body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error('서버 응답 오류 (' + r.status + ')'); return r.json(); })
       .then(function (j) { if (!j.ok) throw new Error(j.error || '처리 중 오류'); return j; });
   }
@@ -158,7 +158,7 @@
       renderDoc(res.blocks || []);
       renderConsents(res.consents || {});
       show('vForm');
-      pad.resize(); // 화면 표시 후 크기 재계산
+      pad.resize();
     }).catch(function (e) { fail(e.message); });
   }
 

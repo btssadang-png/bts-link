@@ -49,7 +49,6 @@ input[type=text], input:not([type]), input[type=date], input[type=email] { width
 .mt6 { margin-top:8px; }
 input[type=tel] { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:8px; font-size:16px; background:#fff; color:#111; }
 
-/* v8 추가 */
 header { display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .langs { display:flex; gap:4px; }
 .langs button { border:1px solid rgba(255,255,255,.5); background:transparent; color:#fff; border-radius:6px; padding:3px 7px; font-size:12px; font-weight:700; cursor:pointer; }

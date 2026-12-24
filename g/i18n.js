@@ -1,4 +1,3 @@
-/* 입주자 안내 화면 문구 — KR / EN / JP / CH(간체) — v1 */
 window.I18N = {
 ko: {
   brand: '비더스테이 사당역점', langName: 'KR',

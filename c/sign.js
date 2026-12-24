@@ -1,8 +1,6 @@
-/* 서명패드 + 신분증 사진 압축 */
 (function () {
   'use strict';
 
-  /* ---------------- 서명패드 ---------------- */
   function SignaturePad(canvas) {
     this.c = canvas;
     this.ctx = canvas.getContext('2d');
@@ -62,7 +60,6 @@
     this.resize();
   };
   SignaturePad.prototype.isValid = function () { return this.length > 80; };
-  /** 여백 잘라낸 PNG dataURL */
   SignaturePad.prototype.toPNG = function () {
     var w = this.c.width, h = this.c.height;
     var data = this.ctx.getImageData(0, 0, w, h).data;
@@ -83,7 +80,6 @@
     return out.toDataURL('image/png');
   };
 
-  /* ---------------- 신분증 사진 압축 ---------------- */
   var MAX_SIDE = 1600;
   function compressImage(file) {
     return new Promise(function (resolve, reject) {

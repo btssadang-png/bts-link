@@ -1,4 +1,3 @@
-/* 입실자 화면 다국어 (v8) — KR 기본, EN/JP/CH는 AI 번역 참고본 */
 (function () {
   'use strict';
 
@@ -190,7 +189,6 @@
     }
   };
 
-  /* 확인·동의 문구 (서버 CONSENTS 키와 동일) — KR은 서버 문구 사용 */
   var CONSENTS = {
     EN: {
       fire: 'I have received from the manager the <fire emergency exit location check and related safety briefing>.',
@@ -215,7 +213,6 @@
     }
   };
 
-  /* 계약서 번역본 (약관 v2 기준). {room}{type}{fee}{payDay}{start}{end}{deposit}{special} 자동 입력 */
   var DOC = {
     EN: [
       ['title', 'BE THE STAY SADANG STATION — Accommodation Agreement'],

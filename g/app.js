@@ -1,4 +1,3 @@
-/* 입주자 안내 화면 — v1 */
 (function () {
   const API = window.GUIDE_CONFIG.API_URL;
   const LANGS = ['ko', 'en', 'ja', 'zh'];
@@ -9,13 +8,13 @@
 
   let lang = pickLang();
   let token = pickToken();
-  let data = null;      // view 응답
+  let data = null;
   let faq = null;
   let complaintUrl = 'https://btssadang-png.github.io/bts-link/complaint/?k=bts2026';
   let tab = 'guide';
   let errCode = '';
-  const coPhotos = {};  // slot index -> {id, url}
-  let stFiles = [];     // 상태확인 첨부 [{id,url}]
+  const coPhotos = {};
+  let stFiles = [];
 
   const $ = s => document.querySelector(s);
   const T = () => window.I18N[lang];
@@ -56,7 +55,6 @@
   }
   function busy(on) { $('#busy').classList.toggle('on', !!on); }
 
-  /* ---------- 시작 ---------- */
   async function start() {
     renderShell();
     $('#main').innerHTML = `<div class="center muted">${esc(T().loading)}</div>`;
@@ -82,7 +80,6 @@
     if (r.ok) { faq = r.faq; complaintUrl = r.complaint || complaintUrl; }
   }
 
-  /* ---------- 공통 틀 ---------- */
   function renderShell() {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     document.title = T().brand;
@@ -113,7 +110,6 @@
     bind();
   }
 
-  /* ---------- 입실안내 ---------- */
   function guideHtml() {
     const t = T(), r = data.resident, a = data.access, q = data.requests;
     const fl = floorText(r.floor);
@@ -132,7 +128,6 @@
     h += `<section class="card"><h2>${esc(t.wifi_title)}</h2><dl class="kv">
       <dt>${esc(t.wifi_ssid)}</dt><dd>${esc(fmt(t.wifi_ssid_val, { r: r.room }))}</dd>
       <dt>${esc(t.wifi_pw)}</dt><dd>${secret(a.wifi, true)}</dd></dl></section>`;
-    // 상태 확인
     h += `<section class="card" id="st"><h2>⭐ ${esc(t.st_title)}</h2><p>${esc(t.st_desc)}</p>
       <p class="chips">${t.st_items.map(s => `<span>${esc(s)}</span>`).join('')}</p><p class="muted small">${esc(t.st_warn)}</p>`;
     if (q.status) h += `<p class="done">✔ ${esc(fmt(t.st_done, { at: q.status.at }))}</p><p class="muted small">${esc(t.st_after)}</p>`;
@@ -145,16 +140,13 @@
         <p class="muted small">${esc(t.video_note)}</p>
         <button class="btn primary" id="stSend">${esc(t.send)}</button></div>`;
     h += `</section>`;
-    // 디퓨저
     h += `<section class="card"><h2>${esc(t.df_title)}</h2><p>${esc(t.df_desc)}</p>` +
       (q.diffuser ? `<p class="done">✔ ${esc(fmt(t.df_done, { at: q.diffuser.at }))}</p>` : `<button class="btn" id="dfBtn">${esc(t.df_btn)}</button>`) + `</section>`;
-    // 준비물·침구
     const prices = { pillow: 15000, blanket: 30000, set: 40000 };
     h += `<section class="card"><h2>${esc(t.sp_title)}</h2><p>${esc(t.sp_desc)}</p><p>${esc(t.bd_desc)}</p>
       <div class="radios">${Object.keys(prices).map((k, i) => `<label><input type="radio" name="bd" value="${k}" ${i === 2 ? 'checked' : ''}>${esc(t.bd_items[k])} <b>${won(prices[k])}</b></label>`).join('')}</div>
       <button class="btn" id="bdBtn">${esc(t.bd_btn)}</button>
       ${q.bedding.map(b => `<p class="done">✔ ${esc(fmt(t.bd_done, { v: b.item, at: b.at }))}</p>`).join('')}</section>`;
-    // 연장
     h += `<section class="card"><h2>${esc(t.ex_title)}</h2><p>${esc(t.ex_desc)}</p>
       ${r.extendDeadline ? `<p><b>${esc(t.ex_deadline)}: ${esc(r.extendDeadline)}</b></p>` : ''}
       <div class="row"><button class="btn" data-ex="extend">${esc(t.ex_yes)}</button><button class="btn" data-ex="leave">${esc(t.ex_no)}</button></div>
@@ -197,7 +189,6 @@
       </section>`;
   }
 
-  /* ---------- FAQ ---------- */
   function faqHtml() {
     const t = T();
     if (!faq) return '';
@@ -222,7 +213,6 @@
     return `<img class="faq-img" src="${esc(src)}" loading="lazy" data-zoom alt="">`;
   }
 
-  /* ---------- 퇴실안내 ---------- */
   function checkoutHtml() {
     const t = T(), r = data.resident, acc = data.account, co = data.checkout || {};
     const when = (co.when || '').split(' ');
@@ -258,7 +248,6 @@
     return h;
   }
 
-  /* ---------- 이벤트 ---------- */
   function bind() {
     document.querySelectorAll('.secret').forEach(b => b.onclick = () => {
       if (b.classList.contains('shown')) {
@@ -286,7 +275,6 @@
     on('dfBtn', () => sendReq({ type: 'diffuser' }));
     on('bdBtn', () => { const v = (document.querySelector('input[name=bd]:checked') || {}).value; if (v) sendReq({ type: 'bedding', item: v }); });
     document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => sendReq({ type: 'extend', choice: b.dataset.ex }));
-    // 퇴실
     const tm = document.getElementById('coTime');
     if (tm) { const chk = () => $('#coLate').classList.toggle('hidden', !(tm.value > '11:00')); tm.oninput = chk; chk(); }
     document.querySelectorAll('input[name=acc]').forEach(r => r.onchange = () => $('#accNew').classList.toggle('hidden', r.value === 'keep' && r.checked));
@@ -345,7 +333,6 @@
     } catch (e) { toast(t.fail); } finally { busy(false); }
   }
 
-  /* ---------- 사진 압축·업로드 ---------- */
   function compress(file) {
     return new Promise((resolve, reject) => {
       const img = new Image();

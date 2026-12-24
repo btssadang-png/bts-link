@@ -1,4 +1,3 @@
-/* 미성년자 입실 동의 (v13) — 계약서 화면 미성년 항목 + 보호자 동의서 화면(?g=) / KR 기본, EN·JP·CH는 AI 번역 참고본 */
 (function () {
   'use strict';
 
@@ -227,7 +226,7 @@
     + '#gSig{width:100%;height:180px;display:block;touch-action:none}'
     + 'select{width:100%;padding:11px 12px;border:1px solid #dde1e6;border-radius:8px;font-size:16px;background:#fff;color:#111}';
 
-  function lang() { var l = 'KR'; try { l = localStorage.getItem('bts_lang') || 'KR'; } catch (e) { /* 무시 */ } return G[l] ? l : 'KR'; }
+  function lang() { var l = 'KR'; try { l = localStorage.getItem('bts_lang') || 'KR'; } catch (e) {   } return G[l] ? l : 'KR'; }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -236,7 +235,6 @@
   var HL = /강제퇴실|환불은 불가|일절 책임을 지지 않습니다|forced move-out|non-refundable|not liable for any loss|強制退去|返金不可|一切責任を負いません|强制退房|不予退还|概不负责/g;
   function hl(s) { return esc(s).replace(HL, '<strong class="hl">$&</strong>'); }
 
-  /** 동의서 본문 HTML (계약서 화면 보기 / 보호자 화면 공용) */
   function docHtml(l) {
     var t = G[l] || G.KR;
     return '<h2 class="dtitle">' + esc(t.docTitle) + '</h2>'
@@ -252,7 +250,6 @@
     var st = document.createElement('style'); st.id = 'guardCss'; st.textContent = CSS; document.head.appendChild(st);
   }
 
-  /** 계약서 화면: 미성년 항목 문구 적용 */
   function applyMinor(l) {
     injectCss();
     var t = G[l] || G.KR;
@@ -261,10 +258,9 @@
 
   window.GUARD = { T: G, docHtml: docHtml, applyMinor: applyMinor, lang: lang };
 
-  /* ===================== 보호자 화면 (?g=) ===================== */
   var token = new URLSearchParams(location.search).get('g');
   if (!token) return;
-  if (/KAKAOTALK/i.test(navigator.userAgent)) return; // app.js가 외부 브라우저로 전환
+  if (/KAKAOTALK/i.test(navigator.userAgent)) return;
 
   var API = (window.APP_CONFIG || {}).API_URL;
   var $ = function (id) { return document.getElementById(id); };
@@ -307,7 +303,6 @@
     Array.prototype.forEach.call($('langs').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { setLang(b.dataset.l); }); });
   }
 
-  /** 입력값 보존하며 화면 다시 그림 */
   function snapshot() {
     var o = {};
     Array.prototype.forEach.call(document.querySelectorAll('#vGuard input, #vGuard select'), function (el) {
@@ -322,7 +317,7 @@
   function setLang(l) {
     if (!G[l]) l = 'KR';
     st.lang = l;
-    try { localStorage.setItem('bts_lang', l); } catch (e) { /* 무시 */ }
+    try { localStorage.setItem('bts_lang', l); } catch (e) {   }
     document.documentElement.lang = { KR: 'ko', EN: 'en', JP: 'ja', CH: 'zh' }[l];
     renderLangs();
     var I = window.I18N;

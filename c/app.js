@@ -1,13 +1,12 @@
 (function () {
   'use strict';
-  // 카카오톡 내장 브라우저 → 외부 브라우저로 전환 (PDF 저장 등 호환성)
   if (/KAKAOTALK/i.test(navigator.userAgent)) {
     document.getElementById('vLoading').hidden = true;
     document.getElementById('vKakao').hidden = false;
     location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
     return;
   }
-  if (new URLSearchParams(location.search).get('g')) return; // v13: 보호자 동의서 화면은 guard.js
+  if (new URLSearchParams(location.search).get('g')) return;
   var API = (window.APP_CONFIG || {}).API_URL;
   var I = window.I18N;
   var token = new URLSearchParams(location.search).get('t') || '';
@@ -31,12 +30,11 @@
   function api(body) {
     body.t = token;
     body.ua = navigator.userAgent;
-    return fetch(API, { method: 'POST', body: JSON.stringify(body) }) // text/plain → CORS 사전요청 없음
+    return fetch(API, { method: 'POST', body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error('서버 응답 오류 (' + r.status + ')'); return r.json(); })
       .then(function (j) { if (!j.ok) throw new Error(j.error || '처리 중 오류'); return j; });
   }
 
-  /* ---------------- 언어 ---------------- */
   function renderLangs() {
     $('langs').innerHTML = I.LANGS.map(function (l) {
       return '<button class="' + (l === state.lang ? 'on' : '') + '" data-l="' + l + '">' + l + '</button>';
@@ -49,7 +47,7 @@
   function setLang(l) {
     if (I.LANGS.indexOf(l) < 0) l = 'KR';
     state.lang = l;
-    try { localStorage.setItem('bts_lang', l); } catch (e) { /* 무시 */ }
+    try { localStorage.setItem('bts_lang', l); } catch (e) {   }
     document.documentElement.lang = { KR: 'ko', EN: 'en', JP: 'ja', CH: 'zh' }[l];
     var t = T();
     Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
@@ -72,7 +70,6 @@
     }
   }
 
-  /* ---------------- 계약 요약·본문 ---------------- */
   function roomType(c) { return state.lang === 'KR' ? c.roomType : (I.ROOM_EN[c.roomType] || c.roomType); }
 
   function vals(c) {
@@ -94,7 +91,6 @@
       + '</div>';
   }
 
-  /* 강조 문구 (적색 볼드) */
   var HL = new RegExp([
     '강제퇴실', '즉시 퇴실', '퇴실 조치', '환불 불가', '환불하지 않는다', '보증금 미환급', '사유를 불문하고 변상', '변상 및 원상복구',
     '수리비용 배상', '실비 변상', '이의를 제기하지 않을 것', '1일당 3만원', '절대 금지',
@@ -118,7 +114,7 @@
 
   function renderDoc() {
     var res = state.res;
-    var tr = state.lang !== 'KR' && I.DOC[state.lang] && /^v[2-9]$/.test(res.contract.tpl); // v2·v3 약관 번역본
+    var tr = state.lang !== 'KR' && I.DOC[state.lang] && /^v[2-9]$/.test(res.contract.tpl);
     var useKo = !tr || state.showKo;
     var blocks = useKo ? (res.blocks || []) : I.DOC[state.lang].map(function (x) {
       return { t: x[0], text: f(x[1], vals(res.contract)) };
@@ -145,7 +141,6 @@
     sync();
   }
 
-  /* ---------------- v13 미성년 ---------------- */
   function gT() { return window.GUARD ? (window.GUARD.T[state.lang] || window.GUARD.T.KR) : null; }
   function minorConsentsHtml(prev) {
     var gt = gT();
@@ -169,7 +164,6 @@
     if (state.res && !state.res.submitted) renderConsents();
   }
 
-  /* ---------------- 방문경로 ---------------- */
   function renderVisits() {
     var checked = {};
     Array.prototype.forEach.call($('visits').querySelectorAll('input'), function (b) { checked[b.value] = b.checked; });
@@ -187,7 +181,6 @@
     $('visitEtc').hidden = !(etc && etc.checked);
   }
 
-  /* ---------------- 신분증 안내 + 예시 그림 ---------------- */
   function idSvg(kind) {
     var red = '#d92d20';
     var mask = function (x, y, w) { return '<rect x="' + x + '" y="' + (y - 7) + '" width="' + w + '" height="10" rx="2" fill="#111"/>'; };
@@ -220,7 +213,6 @@
     $('idGrid').innerHTML = '<figure>' + idSvg('rrc') + '<figcaption><span>' + esc(t.idEx) + '</span></figcaption></figure>';
   }
 
-  /* ---------------- 제출 ---------------- */
   function showDone(res) {
     if (state.minor && gT()) { $('doneMinor').textContent = gT().doneMinor; $('doneMinor').hidden = false; }
     if (res && res.pdfB64) {
@@ -329,7 +321,7 @@
 
   function init() {
     var saved = 'KR';
-    try { saved = localStorage.getItem('bts_lang') || 'KR'; } catch (e) { /* 무시 */ }
+    try { saved = localStorage.getItem('bts_lang') || 'KR'; } catch (e) {   }
     setLang(saved);
 
     if (!API || /배포ID/.test(API)) return fail('설정 오류: config.js 의 API_URL 을 확인해 주세요.');
@@ -370,7 +362,7 @@
       setLang(state.lang);
       updateMinor();
       show('vForm');
-      pad.resize(); // 화면 표시 후 크기 재계산
+      pad.resize();
     }).catch(function (e) { fail(e.message); });
   }
 
